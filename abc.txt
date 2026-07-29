@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Question ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6eb;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    .bg-heart {
+      position: absolute;
+      color: rgba(255, 105, 180, 0.4);
+      font-size: 20px;
+      animation: floatUp 5s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Card Container */
+    .card {
+      background: #ffffff;
+      width: 90%;
+      max-width: 380px;
+      padding: 35px 25px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(244, 143, 177, 0.3);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Progress Indicators */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 25px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #ffd1dc;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background-color: #ff4d6d;
+      width: 18px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      color: #2b2b2b;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #666666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      position: relative;
+    }
+
+    button {
+      width: 100%;
+      max-width: 220px;
+      padding: 12px 20px;
+      border: 1px solid #ffccd5;
+      border-radius: 25px;
+      background-color: #fff;
+      color: #ff4d6d;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #fff0f3;
+      transform: translateY(-2px);
+    }
+
+    .btn-yes {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+    }
+
+    .btn-yes:hover {
+      background-color: #e63956;
+      transform: scale(1.03);
+    }
+
+    #noBtn {
+      background-color: #f8f9fa;
+      color: #6c757d;
+      border: 1px solid #dee2e6;
+      z-index: 100;
+    }
+
+    /* Proposal Text Styles */
+    .tag {
+      color: #ff4d6d;
+      font-size: 13px;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .quote {
+      font-style: italic;
+      color: #333333;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .proposal-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px;
+      color: #ff4d6d;
+      margin-bottom: 25px;
+    }
+
+    .tooltip {
+      font-size: 12px;
+      color: #ff4d6d;
+      font-weight: 500;
+      margin-top: 8px;
+      height: 18px;
+    }
+
+    .celebrate-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      color: #ff4d6d;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="dots" id="dots"></div>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        title: "Ek sawaal poochu?",
+        subtitle: "kya tumhe lagta hai kuch log kismat se milte hain?",
+        buttons: ["Shayad 👀", "Ho sakta hai"]
+      },
+      {
+        title: "Dusra sawaal.",
+        subtitle: "in kuch mahino mein tumhe bhi kuch alag sa laga?",
+        buttons: ["Bolo na...", "Haan, thoda"]
+      },
+      {
+        title: "Sach batao.",
+        subtitle: "kabhi phone dekh ke bewajah smile aayi hai?",
+        buttons: ["Nahi 🙈", "Guilty"]
+      },
+      {
+        title: "Ek aakhri baat, phir main asli baat kahunga...",
+        subtitle: "ready ho?",
+        buttons: ["Bolo"]
+      }
+    ];
+
+    const messages = [
+      "Nice try 😼",
+      "Ye click nahi hoga...",
+      "Ab bas bhi karo 😂",
+      "Koshish achhi thi 😜"
+    ];
+
+    let currentStep = 0;
+    let msgIndex = 0;
+
+    const contentDiv = document.getElementById('content');
+    const dotsDiv = document.getElementById('dots');
+
+    function updateDots() {
+      dotsDiv.innerHTML = '';
+      if (currentStep <= steps.length) {
+        for (let i = 0; i <= steps.length; i++) {
+          const dot = document.createElement('div');
+          dot.className = `dot ${i === currentStep ? 'active' : ''}`;
+          dotsDiv.appendChild(dot);
+        }
+      }
+    }
+
+    function renderStep() {
+      updateDots();
+
+      if (currentStep < steps.length) {
+        const data = steps[currentStep];
+        contentDiv.innerHTML = `
+          <h2>${data.title}</h2>
+          <p>${data.subtitle}</p>
+          <div class="btn-group">
+            ${data.buttons.map(btn => `
+              <button onclick="nextStep()">${btn}</button>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentStep === steps.length) {
+        contentDiv.innerHTML = `
+          <div class="tag">Tumhare liye.</div>
+          <div class="quote">"Tum wo chapter ho jiski expect nahi thi.<br><br>Aur main is story ko yahin khatam nahi karna chahta.<br><br>Toh bas ek hi sawaal hai —"</div>
+          <div class="proposal-title">Mere banoge? 💫</div>
+          <div class="btn-group">
+            <button class="btn-yes" onclick="celebrate()">Haan, banungi 💕</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()" ontouchstart="moveNo()">Nahi</button>
+          </div>
+          <div class="tooltip" id="tooltip"></div>
+        `;
+      }
+    }
+
+    function nextStep() {
+      currentStep++;
+      renderStep();
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById('noBtn');
+      const tooltip = document.getElementById('tooltip');
+
+      tooltip.innerText = messages[msgIndex % messages.length];
+      msgIndex++;
+
+      const padding = 60;
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding) + padding / 2;
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding) + padding / 2;
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    function celebrate() {
+      dotsDiv.style.display = 'none';
+      contentDiv.innerHTML = `
+        <div style="font-size: 45px;">🧸💖</div>
+        <div class="celebrate-heading">Pakka ho gaya 💍</div>
+        <p style="color: #4a4a4a; font-weight: 500; margin-bottom: 0;">
+          Best decision! Hamesha aise hi hasate rehne ka promise.
+        </p>
+      `;
+
+      // Trigger heart confetti shower
+      for (let i = 0; i < 35; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'bg-heart';
+      heart.innerText = ['❤️', '💖', '💕', '✨', '🌸'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+      heart.style.fontSize = Math.random() * 15 + 18 + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 600);
+    renderStep();
+  </script>
+</body>
+</html>
